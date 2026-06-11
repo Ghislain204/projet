@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} - Connexion{% endblock %}
+{% block body %}
+<div class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-full max-w-md">
+    <a href="/" class="flex items-center gap-2.5 mb-8 justify-center">
+      <img src="{% static 'img/logo-32.png' %}" alt="Logo" class="w-8 h-8" />
+      <span class="font-display font-bold text-lg" style="color:var(--text-primary)">Ifri<span class="brand-gradient-text">MentorLink</span></span>
+    </a>
+    <div class="glass-strong p-8 rounded-2xl">
+      <h1 class="text-2xl font-bold text-white font-display text-center mb-2">Bienvenue</h1>
+      <p class="text-center text-sm text-text-muted mb-6">Connecte-toi pour accéder à ton espace mentorat.</p>
+      <form id="login-form" class="space-y-4" onsubmit="return handleLogin(event)">
+        <label class="block"><span class="block mb-1.5 text-sm text-text-secondary">Adresse e-mail</span><input type="email" id="email" class="input-field" placeholder="ex. jean.dupont@ifri.uac.bj" required /></label>
+        <label class="block"><span class="block mb-1.5 text-sm text-text-secondary">Mot de passe</span><input type="password" id="password" class="input-field" placeholder="••••••••" required /></label>
+        <div id="login-error" class="text-sm text-danger hidden"></div>
+        <button type="submit" id="login-btn" class="btn btn-primary btn-md w-full">Se connecter</button>
+      </form>
+      <p class="text-center text-sm text-text-muted mt-6">Pas encore de compte ? <a href="/auth/register/" class="text-brand-300 hover:text-brand-400">S'inscrire</a></p>
+    </div>
+  </div>
+</div>
+<script>
+async function handleLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('login-btn');
+  const err = document.getElementById('login-error');
+  btn.disabled = true; btn.textContent = 'Connexion…';
+  err.classList.add('hidden');
+  try {
+    await API.login(document.getElementById('email').value, document.getElementById('password').value);
+    window.location.href = '/app/dashboard/';
+  } catch (ex) {
+    err.textContent = ex.detail || 'Identifiants incorrects.';
+    err.classList.remove('hidden');
+    btn.disabled = false; btn.textContent = 'Se connecter';
+  }
+}
+</script>
+{% endblock %}

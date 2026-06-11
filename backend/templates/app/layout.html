@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} - {{ page_title }}{% endblock %}
+{% block body %}
+{% include "app/sidebar.html" %}
+<div class="lg:pl-64 min-h-screen">
+  {% include "app/topbar.html" %}
+  <main class="p-4 md:p-8 max-w-7xl mx-auto">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<div id="mobile-overlay" class="fixed inset-0 bg-black/60 z-40 hidden" onclick="toggleSidebar()"></div>
+<script>
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('mobile-overlay').classList.toggle('hidden');
+}
+</script>
+{% endblock %}

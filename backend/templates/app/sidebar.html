@@ -1,0 +1,28 @@
+{% load static %}
+<aside id="sidebar" class="sidebar fixed top-0 left-0 z-50 h-full w-64 glass-strong border-r border-glass-border overflow-y-auto scrollbar-thin transition-transform duration-300 lg:translate-x-0 p-4 flex flex-col">
+  <a href="/app/dashboard/" class="flex items-center gap-2.5 px-3 h-12 mb-6">
+    <img src="{% static 'img/logo-32.png' %}" alt="Logo" class="w-8 h-8" />
+    <span class="font-display font-bold text-lg" style="color:var(--text-primary)">Ifri<span class="brand-gradient-text">MentorLink</span></span>
+  </a>
+  <nav class="flex-1 space-y-1">
+    <a href="/app/dashboard/" class="sidebar-link" data-nav>Dashboard</a>
+    <a href="/app/profile/" class="sidebar-link" data-nav>Profil</a>
+    <a href="/app/subjects/" class="sidebar-link" data-nav>Matières</a>
+    <a href="/app/skills/" class="sidebar-link" data-nav>Compétences</a>
+    <a href="/app/availability/" class="sidebar-link" data-nav>Disponibilités</a>
+    <div class="my-3 h-px bg-glass-border"></div>
+    <a href="/app/offers/" class="sidebar-link" data-nav>Offres</a>
+    <a href="/app/requests/" class="sidebar-link" data-nav>Demandes</a>
+    <a href="/app/matching/" class="sidebar-link" data-nav>Matching</a>
+    <a href="/app/messaging/" class="sidebar-link" data-nav>Messagerie</a>
+    <div class="my-3 h-px bg-glass-border"></div>
+    <a href="/app/settings/" class="sidebar-link" data-nav>Paramètres</a>
+  </nav>
+</aside>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    if (a.href === window.location.href || a.href === window.location.origin + window.location.pathname) a.classList.add('active');
+  });
+});
+</script>

@@ -1,0 +1,14 @@
+{% extends "app/layout.html" %}
+{% load static %}
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-2xl md:text-3xl font-bold text-white font-display">Bon retour 👋</h1>
+  <p class="text-text-muted mt-1">Voici un aperçu de ton activité.</p>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+  <div class="glass p-5 rounded-2xl"><div class="text-xs text-text-muted mb-1">Mentorats actifs</div><div class="text-2xl font-bold text-white font-display">—</div></div>
+  <div class="glass p-5 rounded-2xl"><div class="text-xs text-text-muted mb-1">Offres publiées</div><div class="text-2xl font-bold text-white font-display">—</div></div>
+  <div class="glass p-5 rounded-2xl"><div class="text-xs text-text-muted mb-1">Demandes</div><div class="text-2xl font-bold text-white font-display">—</div></div>
+  <div class="glass p-5 rounded-2xl"><div class="text-xs text-text-muted mb-1">Utilisateurs</div><div class="text-2xl font-bold text-white font-display">—</div></div>
+</div>
+{% endblock %}

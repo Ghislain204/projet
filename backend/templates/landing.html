@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} - Le mentorat étudiant, enfin à ton niveau{% endblock %}
+{% block body %}
+<div class="min-h-screen">
+  <nav class="relative z-10 px-6 py-5 max-w-7xl mx-auto flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2.5">
+      <img src="{% static 'img/logo-32.png' %}" alt="Logo" class="w-8 h-8" />
+      <span class="font-display font-bold text-lg" style="color:var(--text-primary)">Ifri<span class="brand-gradient-text">MentorLink</span></span>
+    </a>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" class="w-10 h-10 grid place-items-center rounded-[12px] glass glass-hover text-text-secondary" aria-label="Changer de thème">
+        <svg class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <a href="/auth/login/" class="btn btn-ghost btn-md">Connexion</a>
+      <a href="/auth/register/" class="btn btn-primary btn-md">Créer mon compte</a>
+    </div>
+  </nav>
+  <section class="relative max-w-7xl mx-auto px-6 pt-16 md:pt-24 pb-24">
+    <div class="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
+      <div>
+        <h1 class="text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight font-display">
+          <span class="text-white">Le mentorat étudiant,</span><br />
+          <span class="brand-gradient-text">enfin à ton niveau.</span>
+        </h1>
+        <p class="mt-5 text-lg max-w-xl text-text-secondary">IfriMentorLink connecte les étudiants entre eux selon leur filière, leurs compétences et leurs besoins. Apprends, transmets, progresse — ensemble.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/auth/register/" class="btn btn-primary btn-lg">Créer mon compte</a>
+          <a href="/app/dashboard/" class="btn btn-secondary btn-lg">Voir la démo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} - Inscription{% endblock %}
+{% block body %}
+<div class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-full max-w-md">
+    <a href="/" class="flex items-center gap-2.5 mb-8 justify-center">
+      <img src="{% static 'img/logo-32.png' %}" alt="Logo" class="w-8 h-8" />
+      <span class="font-display font-bold text-lg" style="color:var(--text-primary)">Ifri<span class="brand-gradient-text">MentorLink</span></span>
+    </a>
+    <div class="glass-strong p-8 rounded-2xl">
+      <h1 class="text-2xl font-bold text-white font-display text-center mb-2">Créer mon compte</h1>
+      <p class="text-center text-sm text-text-muted mb-6">Rejoins la communauté de mentorat IFRI.</p>
+      <form id="register-form" class="space-y-4" onsubmit="return handleRegister(event)">
+        <label class="block"><span class="block mb-1.5 text-sm text-text-secondary">Prénom</span><input type="text" id="first_name" class="input-field" required /></label>
+        <label class="block"><span class="block mb-1.5 text-sm text-text-secondary">Nom</span><input type="text" id="last_name" class="input-field" required /></label>
+        <label class="block"><span class="block mb-1.5 text-sm text-text-secondary">Adresse e-mail</span><input type="email" id="email" class="input-field" placeholder="ex. jean.dupont@ifri.uac.bj" required /></label>
+        <label class="block"><span class="block mb-1.5 text-sm text-text-secondary">Mot de passe</span><input type="password" id="password" class="input-field" minlength="8" required /></label>
+        <div id="register-error" class="text-sm text-danger hidden"></div>
+        <button type="submit" id="register-btn" class="btn btn-primary btn-md w-full">Créer mon compte</button>
+      </form>
+      <p class="text-center text-sm text-text-muted mt-6">Déjà un compte ? <a href="/auth/login/" class="text-brand-300 hover:text-brand-400">Se connecter</a></p>
+    </div>
+  </div>
+</div>
+<script>
+async function handleRegister(e) {
+  e.preventDefault();
+  const btn = document.getElementById('register-btn');
+  const err = document.getElementById('register-error');
+  btn.disabled = true; btn.textContent = 'Création…';
+  err.classList.add('hidden');
+  try {
+    await API.register({
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+      first_name: document.getElementById('first_name').value,
+      last_name: document.getElementById('last_name').value,
+    });
+    window.location.href = '/app/dashboard/';
+  } catch (ex) {
+    err.textContent = typeof ex === 'string' ? ex : (ex.detail || "Erreur lors de l'inscription.");
+    err.classList.remove('hidden');
+    btn.disabled = false; btn.textContent = 'Créer mon compte';
+  }
+}
+</script>
+{% endblock %}
